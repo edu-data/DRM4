@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>DRM2 조사 안내문 — 고등학생의 하루 일상 경험 조사</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #1a1a2e;
+      line-height: 1.8;
+      font-size: 11pt;
+      background: #fff;
+    }
+
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+
+    @media print {
+      body { font-size: 10.5pt; }
+      .page-break { page-break-before: always; }
+      .no-print { display: none; }
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* 헤더 */
+    .doc-header {
+      text-align: center;
+      border-bottom: 3px double #2d3436;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+    .doc-header .institution {
+      font-size: 10pt;
+      color: #636e72;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .doc-header h1 {
+      font-size: 20pt;
+      font-weight: 700;
+      color: #2d3436;
+      margin-bottom: 6px;
+    }
+    .doc-header .subtitle {
+      font-size: 12pt;
+      color: #636e72;
+      font-weight: 400;
+    }
+    .doc-header .date {
+      font-size: 9pt;
+      color: #b2bec3;
+      margin-top: 10px;
+    }
+
+    /* 섹션 */
+    h2 {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #2d3436;
+      border-left: 4px solid #6c5ce7;
+      padding-left: 12px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #2d3436;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    p { margin-bottom: 10px; text-align: justify; }
+
+    /* 강조 박스 */
+    .highlight-box {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0;
+    }
+    .highlight-box.important {
+      background: #fff3cd;
+      border-color: #ffc107;
+    }
+    .highlight-box.info {
+      background: #e8f4fd;
+      border-color: #74b9ff;
+    }
+    .highlight-box.purple {
+      background: #f3f0ff;
+      border-color: #a29bfe;
+    }
+
+    /* URL 박스 */
+    .url-box {
+      background: #2d3436;
+      color: #fff;
+      border-radius: 8px;
+      padding: 16px 24px;
+      margin: 16px 0;
+      text-align: center;
+      font-size: 14pt;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .url-box small {
+      display: block;
+      font-size: 9pt;
+      color: #b2bec3;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    /* 표 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background: #6c5ce7;
+      color: #fff;
+      font-weight: 600;
+      font-size: 9.5pt;
+    }
+    tr:nth-child(even) { background: #f8f9fa; }
+
+    /* 순서 목록 */
+    ol, ul { margin: 8px 0 12px 24px; }
+    li { margin-bottom: 4px; }
+
+    /* 플로우 차트 */
+    .flow-chart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      background: #6c5ce7;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 10pt;
+      text-align: center;
+      min-width: 100px;
+    }
+    .flow-step.green { background: #00b894; }
+    .flow-step.orange { background: #e17055; }
+    .flow-step.blue { background: #0984e3; }
+    .flow-step.dark { background: #2d3436; }
+    .flow-arrow {
+      font-size: 18pt;
+      color: #b2bec3;
+      padding: 0 6px;
+    }
+
+    /* 체크리스트 */
+    .checklist {
+      list-style: none;
+      margin-left: 0;
+      padding: 0;
+    }
+    .checklist li {
+      padding: 4px 0 4px 28px;
+      position: relative;
+    }
+    .checklist li::before {
+      content: '☐';
+      position: absolute;
+      left: 0;
+      font-size: 13pt;
+    }
+
+    /* 서명 영역 */
+    .signature-area {
+      margin-top: 40px;
+      border-top: 2px solid #2d3436;
+      padding-top: 20px;
+      text-align: center;
+    }
+    .signature-area .org {
+      font-size: 12pt;
+      font-weight: 600;
+    }
+
+    /* 푸터 */
+    .doc-footer {
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1px solid #dee2e6;
+      font-size: 8.5pt;
+      color: #b2bec3;
+      text-align: center;
+    }
+
+    strong { font-weight: 600; }
+    .text-center { text-align: center; }
+    .text-muted { color: #636e72; font-size: 9pt; }
+    .mt-1 { margin-top: 8px; }
+    .mb-1 { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ===== 문서 헤더 ===== -->
+    <div class="doc-header">
+      <div class="institution">국가교육위원회 정책연구팀</div>
+      <h1>📋 DRM2 조사 안내문</h1>
+      <div class="subtitle">고등학생의 하루 일상 경험 조사 — 일상재구성법(DRM) 기반</div>
+      <div class="date">2026년 3월</div>
+    </div>
+
+    <!-- ===== 1. 연구 개요 ===== -->
+    <h2>1. 연구 개요</h2>
+
+    <h3>1.1 연구 목적</h3>
+    <p>
+      본 연구는 <strong>일상재구성법(Daily Reconstruction Method, DRM)</strong>을 활용하여
+      고등학생이 하루 일과 중 경험하는 <strong>활동</strong>과 그에 따른 <strong>정서(감정)</strong>를
+      체계적으로 파악하는 것을 목적으로 합니다. 이를 통해 고등학생의 학교생활 실태를 이해하고,
+      학생 중심의 교육 환경 개선에 기여하는 기초 자료를 수집하고자 합니다.
+    </p>
+
+    <h3>1.2 연구 방법: 일상재구성법(DRM)</h3>
+    <p>
+      DRM은 Kahneman 등(2004)이 개발한 조사 방법으로, 응답자가 <strong>전날의 일과를 시간대별로 회상</strong>하며
+      각 활동에서 경험한 정서를 기록하는 방식입니다. 전통적인 설문 방식에 비해 <strong>실제 경험에 기반한
+      구체적인 정서 데이터</strong>를 수집할 수 있다는 장점이 있습니다.
+    </p>
+
+    <div class="highlight-box info">
+      <strong>💡 DRM의 핵심:</strong> 학생들이 하루 일과 중 
+      <strong>기분 좋았던 활동(긍정)</strong>과 <strong>기분 안 좋았던 활동(부정)</strong>을 각각 회상하여 기록하고,
+      해당 활동에서 느꼈던 감정을 구체적으로 평가합니다.
+    </div>
+
+    <h3>1.3 조사 대상</h3>
+    <p>
+      전국 고등학교 학생 (일반계고, 특성화고, 종합고, 특목고 포함)
+    </p>
+
+    <h3>1.4 조사 기간</h3>
+    <p>
+      2026년 ___월 ___일 ~ ___월 ___일 (약 ___주간)
+    </p>
+
+    <h3>1.5 예상 소요 시간</h3>
+    <p>
+      1인당 약 <strong>10~15분</strong>
+    </p>
+
+
+    <!-- ===== 2. 설문 접속 방법 ===== -->
+    <h2>2. 설문 접속 방법</h2>
+
+    <p>
+      본 설문은 <strong>웹 기반</strong>으로 운영되며, 스마트폰·태블릿·PC 등 인터넷이 가능한 모든 기기에서
+      아래 URL 또는 QR코드로 접속할 수 있습니다.
+    </p>
+
+    <div class="url-box">
+      🔗 https://edu-data.github.io/DRM2/
+      <small>모바일 브라우저에서 바로 접속 가능</small>
+    </div>
+
+    <div class="highlight-box important">
+      <strong>⚠️ 유의사항:</strong>
+      <ul style="margin-top:6px;">
+        <li>별도의 앱 설치가 필요 없으며, <strong>웹 브라우저</strong>(Chrome, Safari 등)에서 바로 응답 가능합니다.</li>
+        <li>응답 중 브라우저를 닫으면 <strong>입력한 내용이 초기화</strong>되므로 주의해 주세요.</li>
+        <li>사례비 지급을 위해 <strong>핸드폰 번호</strong>를 입력받으며, 핸드폰 번호는 사례비 지급 목적 외에 사용되지 않습니다.</li>
+      </ul>
+    </div>
+
+
+    <!-- ===== 3. 설문 구조 ===== -->
+    <div class="page-break"></div>
+    <h2>3. 설문 구조 및 진행 순서</h2>
+
+    <div class="flow-chart">
+      <div class="flow-step">1단계<br>안내문</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step green">2단계<br>긍정 활동</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step orange">3단계<br>부정 활동</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step blue">4단계<br>배경조사</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step dark">완료</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%">단계</th>
+          <th style="width:50%">내용</th>
+          <th style="width:35%">비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1단계</strong><br>안내문</td>
+          <td>연구 목적 설명, 참여 동의, 핸드폰 번호 입력</td>
+          <td>사례비 지급을 위한 연락처 수집</td>
+        </tr>
+        <tr>
+          <td><strong>2단계</strong><br>긍정 활동</td>
+          <td>하루 일과 중 <strong>기분 좋았거나 만족스러웠던 활동</strong>을 회상하여 기록</td>
+          <td>최소 2개 ~ 최대 5개 기록</td>
+        </tr>
+        <tr>
+          <td><strong>3단계</strong><br>부정 활동</td>
+          <td>하루 일과 중 <strong>기분 안 좋았거나 불만족스러웠던 활동</strong>을 회상하여 기록</td>
+          <td>최소 2개 ~ 최대 5개 기록</td>
+        </tr>
+        <tr>
+          <td><strong>4단계</strong><br>배경조사</td>
+          <td>성별, 학교 소재지, 학교 유형, 진로 결정 여부</td>
+          <td>이전에 응답한 경우 건너뛰기 가능</td>
+        </tr>
+      </tbody>
+    </table>
+
+
+    <!-- ===== 3.1 활동 기록 항목 ===== -->
+    <h3>3.1 각 활동별 기록 항목</h3>
+    <p>긍정 활동과 부정 활동 모두 동일한 구조로, 각 활동마다 다음 항목을 기록합니다:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>설명</th>
+          <th>입력 방식</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>⏰ 시간대</td><td>해당 활동이 일어난 시간</td><td>드롭다운 선택</td></tr>
+        <tr><td>📝 활동 내용</td><td>구체적으로 무엇을 했는지</td><td>텍스트 직접 입력</td></tr>
+        <tr><td>👥 함께한 사람</td><td>누구와 함께했는지</td><td>드롭다운 선택</td></tr>
+        <tr><td>📍 장소</td><td>어디에서 했는지</td><td>드롭다운 선택</td></tr>
+        <tr><td>😊 정서 평가</td><td>8개 감정 항목별 강도 평가</td><td>7점 리커트 척도</td></tr>
+        <tr><td>💬 이유</td><td>왜 기분이 좋았는지/안 좋았는지</td><td>텍스트 직접 입력</td></tr>
+      </tbody>
+    </table>
+
+
+    <!-- ===== 3.2 선택지 목록 ===== -->
+    <h3>3.2 주요 선택지 목록</h3>
+
+    <table>
+      <thead><tr><th>항목</th><th>선택지</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>시간대</strong></td>
+          <td>교과시간(+과목 선택), 점심시간, 학교방과후시간, 동아리시간, 상담시간, 학원시간, 아침시간(등교 전), 오전(주말/휴일), 오후(주말/휴일), 저녁시간, 야간/취침 전, 귀가후시간, 기타</td>
+        </tr>
+        <tr>
+          <td><strong>함께한 사람</strong></td>
+          <td>혼자서, 교사와 함께, 친구와 함께, 선후배와 함께, 가족과 함께, 교사이외의 성인(학원강사포함), 이웃/지인과 함께, 온라인 친구와 함께, AI와 함께, 기타</td>
+        </tr>
+        <tr>
+          <td><strong>장소</strong></td>
+          <td>교실, 도서실, 운동장/체육관, 학원, 집, 기숙사, 카페/식당, 공원/야외, 종교시설(교회/성당/절 등), 문화시설(영화관/공연장 등), 교통수단(버스/지하철 등), 스마트기기(컴퓨터포함), 기타</td>
+        </tr>
+        <tr>
+          <td><strong>학교 유형</strong></td>
+          <td>일반계고, 특성화고, 종합고, 특목고, 기타</td>
+        </tr>
+      </tbody>
+    </table>
+
+
+    <!-- ===== 3.3 정서 측정 ===== -->
+    <h3>3.3 정서 측정 척도</h3>
+    <p>
+      각 활동에 대해 아래 <strong>8개 감정 항목</strong>을 7점 리커트 척도
+      <em>(1=전혀 아니다 ~ 7=매우 그렇다)</em>로 평가합니다.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>범주</th>
+          <th>감정 항목</th>
+          <th>설명</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td rowspan="3"><strong>긍정 정서</strong></td><td>즐거운</td><td>기쁘고 즐거운 감정</td></tr>
+        <tr><td>행복한</td><td>행복하고 충만한 감정</td></tr>
+        <tr><td>편안한</td><td>안정적이고 편안한 감정</td></tr>
+        <tr><td rowspan="3"><strong>부정 정서</strong></td><td>짜증나는</td><td>화가 나고 짜증나는 감정</td></tr>
+        <tr><td>부정적인</td><td>전반적인 부정적 감정</td></tr>
+        <tr><td>무기력한</td><td>의욕이 없고 지친 감정</td></tr>
+        <tr><td rowspan="2"><strong>의미·보람</strong></td><td>의미</td><td>활동이 의미있다고 느끼는 정도</td></tr>
+        <tr><td>보람</td><td>활동에서 보람을 느끼는 정도</td></tr>
+      </tbody>
+    </table>
+
+
+    <!-- ===== 4. 협력교사 역할 ===== -->
+    <div class="page-break"></div>
+    <h2>4. 협력교사 안내사항</h2>
+
+    <h3>4.1 조사 실시 전</h3>
+    <ul class="checklist">
+      <li>조사 일정을 사전에 확인하고, 해당 시간에 학생들이 스마트폰 등을 사용할 수 있도록 허용해 주세요.</li>
+      <li>학생들에게 조사 목적과 취지를 간단히 안내해 주세요.</li>
+      <li>설문 URL(<strong>https://edu-data.github.io/DRM2/</strong>)을 학생들에게 공유해 주세요 (칠판 게시, 메신저 등).</li>
+      <li>Wi-Fi 등 인터넷 환경을 사전에 확인해 주세요.</li>
+    </ul>
+
+    <h3>4.2 조사 실시 중</h3>
+    <ul class="checklist">
+      <li>학생들이 본인의 <strong>실제 경험</strong>을 솔직하게 기록하도록 안내해 주세요.</li>
+      <li>"정답"이 없으며, 느낀 그대로 작성하는 것이 중요하다고 강조해 주세요.</li>
+      <li>긍정 활동·부정 활동 모두 <strong>최소 2개씩</strong>은 기록해야 함을 안내해 주세요.</li>
+      <li>활동 내용 및 이유란에는 <strong>2~3문장</strong> 이상 구체적으로 작성하도록 안내해 주세요.</li>
+      <li>응답 중 질문이 있으면 자유롭게 질문할 수 있도록 해주세요.</li>
+    </ul>
+
+    <h3>4.3 조사 실시 후</h3>
+    <ul class="checklist">
+      <li>모든 학생이 "설문이 완료되었습니다!" 화면을 확인했는지 점검해 주세요.</li>
+      <li>미제출 학생이 있는 경우, 제출 완료 여부를 확인해 주세요.</li>
+      <li>조사 과정에서 발생한 특이사항이 있으면 연구팀에 알려주세요.</li>
+    </ul>
+
+    <div class="highlight-box purple">
+      <strong>📌 협력교사 유의사항:</strong>
+      <ul style="margin-top:6px;">
+        <li>학생의 응답 내용을 열람하거나 평가하지 않습니다.</li>
+        <li>응답은 <strong>익명으로 처리</strong>되며, 개인 식별이 불가능합니다.</li>
+        <li>핸드폰 번호는 <strong>사례비 지급 목적</strong>으로만 사용되며, 응답 데이터와 분리 관리됩니다.</li>
+      </ul>
+    </div>
+
+
+    <!-- ===== 5. 데이터 수집 및 관리 ===== -->
+    <h2>5. 데이터 수집 및 관리</h2>
+
+    <h3>5.1 데이터 수집 방식</h3>
+    <p>
+      학생의 응답은 설문 완료 시 <strong>자동으로 Google Sheets</strong>에 저장됩니다.
+      별도의 수기 입력이나 데이터 전송 절차가 필요 없습니다.
+    </p>
+
+    <h3>5.2 수집 데이터 구조</h3>
+    <table>
+      <thead><tr><th>시트명</th><th>주요 변수</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Responses</strong></td>
+          <td>응답자ID, 전화번호, 성별, 소재지, 학교유형, 진로결정</td>
+          <td>응답자별 1행 (기본 정보)</td>
+        </tr>
+        <tr>
+          <td><strong>PositiveActivities</strong></td>
+          <td>응답자ID, 활동번호, 시간대, 활동내용, 정서(8항목), 이유</td>
+          <td>긍정 활동별 1행 (2~5행/인)</td>
+        </tr>
+        <tr>
+          <td><strong>NegativeActivities</strong></td>
+          <td>응답자ID, 활동번호, 시간대, 활동내용, 정서(8항목), 이유</td>
+          <td>부정 활동별 1행 (2~5행/인)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>5.3 개인정보 보호</h3>
+    <ul>
+      <li>모든 응답 데이터는 <strong>UUID(고유 식별 코드)</strong>로 관리되며, 개인 식별이 불가합니다.</li>
+      <li>핸드폰 번호는 사례비 지급 후 <strong>즉시 삭제</strong>됩니다.</li>
+      <li>수집된 데이터는 연구 목적으로만 사용되며, 제3자에게 제공되지 않습니다.</li>
+      <li>연구 종료 후 <strong>관련 법령에 따라 안전하게 폐기</strong>합니다.</li>
+    </ul>
+
+
+    <!-- ===== 6. 문의처 ===== -->
+    <h2>6. 문의처</h2>
+
+    <div class="highlight-box">
+      <table style="border:none; margin:0;">
+        <tbody>
+          <tr style="background:transparent;"><td style="border:none; width:100px;"><strong>연구 기관</strong></td><td style="border:none;">국가교육위원회 정책연구팀</td></tr>
+          <tr style="background:transparent;"><td style="border:none;"><strong>연구 책임자</strong></td><td style="border:none;">___________________</td></tr>
+          <tr style="background:transparent;"><td style="border:none;"><strong>연락처</strong></td><td style="border:none;">___________________</td></tr>
+          <tr style="background:transparent;"><td style="border:none;"><strong>이메일</strong></td><td style="border:none;">___________________</td></tr>
+          <tr style="background:transparent;"><td style="border:none;"><strong>설문 URL</strong></td><td style="border:none;">https://edu-data.github.io/DRM2/</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- ===== 서명 영역 ===== -->
+    <div class="signature-area">
+      <p class="text-muted">본 문서는 연구 협력 목적으로 작성되었으며, 외부 배포 시 연구팀의 사전 동의가 필요합니다.</p>
+      <p class="org" style="margin-top:16px;">국가교육위원회 정책연구팀</p>
+      <p class="text-muted">2026년 3월</p>
+    </div>
+
+    <div class="doc-footer">
+      DRM2 — 고등학생의 하루 일상 경험 조사 | https://edu-data.github.io/DRM2/ | © 2026 국가교육위원회 정책연구팀
+    </div>
+
+  </div>
+</body>
+</html>
